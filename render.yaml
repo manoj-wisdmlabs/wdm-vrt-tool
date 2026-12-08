@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: vrt-automation
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: API_TOKEN
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: CLOUDINARY_ROOT_FOLDER
+        value: vrt
+      - key: MAX_CONCURRENT_JOBS
+        value: 2
+      - key: PAGE_CONCURRENCY
+        value: 3
+      - key: DAILY_TIMEZONE
+        value: Asia/Kolkata
